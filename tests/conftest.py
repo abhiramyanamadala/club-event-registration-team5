@@ -51,8 +51,8 @@ def login(client, reg_no):
     return client.post("/login", data={"register_no": reg_no, "password": PASSWORD})
 
 
-def create_event(client, title="Git Workshop", date="2027-01-12", start="10:00", end="12:00"):
+def create_event(client, title="Git Workshop", date="2027-01-12", start="10:00", end="12:00", seats="50"):
     login(client, "COORDA")
     return client.post("/coordinator/events/new", data={
         "title": title, "event_date": date, "start_time": start, "end_time": end,
-        "venue": "Lab 101", "description": "Hands-on session."})
+        "venue": "Lab 101", "description": "Hands-on session.", "seat_limit": seats})

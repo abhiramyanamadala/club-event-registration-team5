@@ -2,7 +2,7 @@
 {% block title %}Report: {{ event['title'] }}{% endblock %}
 {% block content %}
 <h1>Report: {{ event['title'] }}</h1>
-<p>{{ event['event_date'] }}, {{ event['start_time'] }}–{{ event['end_time'] }} · {{ 'Ended' if event['ended'] else 'Not ended yet' }}</p>
+<p>Seat limit: {{ event['seat_limit'] }} · {{ event['event_date'] }}, {{ event['start_time'] }}–{{ event['end_time'] }} · {{ 'Ended' if event['ended'] else 'Not ended yet' }}</p>
 <table id="event-report">
   <thead><tr><th>Status</th><th>Students</th></tr></thead>
   <tbody>

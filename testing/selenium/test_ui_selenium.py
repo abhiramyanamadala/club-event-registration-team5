@@ -125,3 +125,22 @@ def test_tc10_event_report(driver):                     # S10, FR7
     driver.get(BASE + "/coordinator/events/4/report")
     assert driver.find_element(By.ID, "count-attended").text == "2"
     assert driver.find_element(By.ID, "count-no_show").text == "1"
+
+
+# ----------------------------------------------------------------- CR1 (post-week8-waitlist)
+
+def test_tc14_full_event_joins_waiting_list(driver):     # CR1
+    login(driver, "STU007")
+    driver.get(BASE + "/events/3")                      # seeded: 2 seats, both taken
+    driver.find_element(By.ID, "register").click()
+    assert "on the waiting list" in flash_text(driver)
+
+
+def test_tc15_cancel_fills_seat_from_waiting_list(driver):  # CR1, S4
+    login(driver, "STU001")                              # holds a seat on event 3
+    driver.get(BASE + "/events/3")
+    driver.find_element(By.ID, "cancel").click()
+    assert "has been cancelled" in flash_text(driver)
+    login(driver, "STU003")                              # first on the seeded waiting list
+    driver.get(BASE + "/my-registrations")
+    assert driver.find_elements(By.ID, "promoted-3")

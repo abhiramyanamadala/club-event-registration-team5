@@ -1,5 +1,5 @@
 @startuml A4_Class_Diagram_Team5
-title Class Diagram - Club Event Registration (week8-baseline)
+title Class Diagram - Club Event Registration (post-week8-waitlist, CR1)
 skinparam defaultFontName Helvetica
 skinparam class {
   BackgroundColor #EEF3FB
@@ -28,7 +28,10 @@ class Event {
   - endTime : Time
   - venue : String
   - description : String
+  - seatLimit : int
   - createdAt : DateTime
+  + seatsTaken() : int
+  + isFull() : boolean
   + hasStarted(now : DateTime) : boolean
   + hasEnded(now : DateTime) : boolean
 }
@@ -38,6 +41,7 @@ enum RegistrationStatus {
   ATTENDED
   CANCELLED
   NO_SHOW
+  WAITLISTED
 }
 
 class Registration {
@@ -46,14 +50,18 @@ class Registration {
   - registeredAt : DateTime
   - statusChangedAt : DateTime
   - reminderSentAt : DateTime
+  - promotedAt : DateTime
   + cancel(now : DateTime) : void
   + markAttended(now : DateTime) : void
   + markNoShow(now : DateTime) : void
+  + promote(now : DateTime) : void
 }
 
 class RegistrationService <<control>> {
-  + register(student : Student, event : Event) : Registration
-  + cancel(student : Student, event : Event) : void
+  + register(student : Student, event : Event) : RegistrationStatus
+  + cancel(student : Student, event : Event) : List<Registration>
+  + waitlistPosition(event : Event, registration : Registration) : int
+  + fillSeats(event : Event) : List<Registration>
 }
 
 class EventService <<control>> {
@@ -72,6 +80,7 @@ class ReminderService <<control>> {
 
 class ReportService <<control>> {
   + participants(coordinator : Student, event : Event) : List<Registration>
+  + waitlist(coordinator : Student, event : Event) : List<Registration>
   + participantsCsv(coordinator : Student, event : Event) : String
   + eventReport(coordinator : Student, event : Event) : Map
 }

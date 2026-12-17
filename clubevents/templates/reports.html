@@ -3,12 +3,12 @@
 {% block content %}
 <h1>Event reports</h1>
 <table id="report">
-  <thead><tr><th>Event</th><th>Date</th><th>Total</th><th>Registered</th><th>Attended</th><th>Cancelled</th><th>No-show</th></tr></thead>
+  <thead><tr><th>Event</th><th>Date</th><th>Total</th><th>Registered</th><th>Attended</th><th>Cancelled</th><th>No-show</th><th>Waitlisted</th><th>Seat limit</th></tr></thead>
   <tbody>
   {% for r in rows %}
     <tr><td><a href="{{ url_for('main.event_report', event_id=r['event_id']) }}">{{ r['title'] }}</a></td>
       <td>{{ r['event_date'] }}</td><td>{{ r['total'] or 0 }}</td><td>{{ r['registered'] or 0 }}</td>
-      <td>{{ r['attended'] or 0 }}</td><td>{{ r['cancelled'] or 0 }}</td><td>{{ r['no_show'] or 0 }}</td></tr>
+      <td>{{ r['attended'] or 0 }}</td><td>{{ r['cancelled'] or 0 }}</td><td>{{ r['no_show'] or 0 }}</td><td>{{ r['waitlisted'] or 0 }}</td><td>{{ r['seat_limit'] }}</td></tr>
   {% endfor %}
   </tbody>
 </table>

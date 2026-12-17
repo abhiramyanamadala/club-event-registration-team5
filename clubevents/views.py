@@ -100,7 +100,10 @@ def event_detail(event_id):
         flash(str(exc), "error")
         return redirect(url_for("main.index"))
     reg = svc.get_registration(g.user["student_id"], event_id)
-    return render_template("event_detail.html", event=event, reg=reg, labels=svc.STATE_LABELS)
+    position = (svc.waitlist_position(event_id, reg["registration_id"])
+                if reg and reg["status"] == svc.WAITLISTED else None)
+    return render_template("event_detail.html", event=event, reg=reg, position=position,
+                           labels=svc.STATE_LABELS)
 
 
 @bp.route("/events/<int:event_id>/register", methods=["POST"])
@@ -108,8 +111,13 @@ def event_detail(event_id):
 def register(event_id):
     """S2, S3, S6."""
     try:
-        svc.register(g.user, event_id)
-        flash("You are registered for this event.", "success")
+        status = svc.register(g.user, event_id)
+        if status == svc.WAITLISTED:  # CR1
+            reg = svc.get_registration(g.user["student_id"], event_id)
+            pos = svc.waitlist_position(event_id, reg["registration_id"])
+            flash(f"This event is full. You are number {pos} on the waiting list.", "reminder")
+        else:
+            flash("You are registered for this event.", "success")
     except svc.RuleError as exc:
         flash(str(exc), "error")
     return redirect(url_for("main.event_detail", event_id=event_id))
@@ -133,7 +141,8 @@ def my_registrations():
     """S7: reminders are shown here."""
     regs = svc.student_registrations(g.user["student_id"])
     reminders = [r for r in regs if r["reminder_sent_at"] and r["status"] == svc.REGISTERED]
-    return render_template("my_registrations.html", regs=regs, reminders=reminders,
+    promoted = [r for r in regs if r["promoted_at"] and r["status"] == svc.REGISTERED]  # CR1
+    return render_template("my_registrations.html", regs=regs, reminders=reminders, promoted=promoted,
                            labels=svc.STATE_LABELS)
 
 
@@ -156,7 +165,8 @@ def create_event():
         f = request.form
         try:
             event_id = svc.create_event(g.user, f.get("title"), f.get("event_date"), f.get("start_time"),
-                                        f.get("end_time"), f.get("venue"), f.get("description"))
+                                        f.get("end_time"), f.get("venue"), f.get("description"),
+                                        f.get("seat_limit", ""))
             flash("Event created. It now appears in the list of upcoming events.", "success")
             return redirect(url_for("main.participants", event_id=event_id))
         except svc.RuleError as exc:
@@ -170,9 +180,11 @@ def participants(event_id):
     """S8 / S9: participant list with attendance marking."""
     try:
         event, rows = svc.participants(g.user, event_id)
+        waiting = svc.waitlist(g.user, event_id)
     except svc.RuleError as exc:
         return refuse_or_home(exc)
-    return render_template("participants.html", event=event, rows=rows, labels=svc.STATE_LABELS)
+    return render_template("participants.html", event=event, rows=rows, waiting=waiting,
+                           labels=svc.STATE_LABELS)
 
 
 @bp.route("/coordinator/events/<int:event_id>/participants.csv")
@@ -226,8 +238,9 @@ def event_report(event_id):
 @bp.route("/api/events")
 def api_events():
     """FR2 / NFR3: upcoming events as JSON (used for load testing and Postman)."""
-    return jsonify([{k: e[k] for k in ("event_id", "club_name", "title", "event_date",
-                                       "start_time", "end_time", "venue")}
+    return jsonify([{**{k: e[k] for k in ("event_id", "club_name", "title", "event_date",
+                                          "start_time", "end_time", "venue", "seat_limit")},
+                     "seats_free": max(e["seat_limit"] - e["taken"], 0)}
                     for e in svc.upcoming_events()])
 
 

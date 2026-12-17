@@ -1,8 +1,16 @@
 {% extends "base.html" %}
-{% block title %}Participants{% endblock %}
+{% block title %}Participants<h2>Waiting list</h2>
+{% if not waiting %}<p id="no-waitlist">Nobody is on the waiting list.</p>{% else %}
+<table id="waitlist">
+  <thead><tr><th>Position</th><th>Register number</th><th>Name</th><th>Joined</th></tr></thead>
+  <tbody>
+  {% for w in waiting %}<tr><td>{{ loop.index }}</td><td>{{ w['register_no'] }}</td><td>{{ w['name'] }}</td><td>{{ w['registered_at'] }}</td></tr>{% endfor %}
+  </tbody>
+</table>{% endif %}
+{% endblock %}
 {% block content %}
 <h1>Participants: {{ event['title'] }}</h1>
-<p>{{ event['event_date'] }}, {{ event['start_time'] }}–{{ event['end_time'] }}, {{ event['venue'] }}</p>
+<p>{{ event['event_date'] }}, {{ event['start_time'] }}–{{ event['end_time'] }}, {{ event['venue'] }} · Seats: {{ event['taken'] }} of {{ event['seat_limit'] }} taken</p>
 <p><a id="download" class="button" href="{{ url_for('main.participants_csv', event_id=event['event_id']) }}">Download list (CSV)</a>
    <a class="button secondary" href="{{ url_for('main.event_report', event_id=event['event_id']) }}">Event report</a></p>
 {% if not rows %}<p>No students have registered yet.</p>{% endif %}
@@ -19,4 +27,12 @@
   {% endfor %}
   </tbody>
 </table>
+<h2>Waiting list</h2>
+{% if not waiting %}<p id="no-waitlist">Nobody is on the waiting list.</p>{% else %}
+<table id="waitlist">
+  <thead><tr><th>Position</th><th>Register number</th><th>Name</th><th>Joined</th></tr></thead>
+  <tbody>
+  {% for w in waiting %}<tr><td>{{ loop.index }}</td><td>{{ w['register_no'] }}</td><td>{{ w['name'] }}</td><td>{{ w['registered_at'] }}</td></tr>{% endfor %}
+  </tbody>
+</table>{% endif %}
 {% endblock %}

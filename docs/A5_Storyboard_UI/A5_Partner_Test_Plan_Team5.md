@@ -1,6 +1,6 @@
 # Assessment 5 – Paper storyboard test with the partner team
 
-Version: `week8-baseline` wireframes W01–W15 and storyboards SB1–SB7.
+Version: `post-week8-waitlist` wireframes W01–W17 and storyboards SB1–SB8 (W16, W17 and SB8 are new for CR1; W02, W03, W11, W12, W13, W14 show seat information).
 
 ## Method
 
@@ -24,6 +24,7 @@ Version: `week8-baseline` wireframes W01–W15 and storyboards SB1–SB7.
 | T9 | Coordinator | "Download the list of registered students." | W12 | S9, FR4 |
 | T10 | Coordinator of another club | "Open the participant list of the Coding Club workshop." | W15 | S9, NFR4 |
 | T11 | Coordinator | "How many students attended last week's talk?" | W14, W13 | S10, FR7 |
+| T12 | Student | "The robotics build night is full. Try to get a place." Then: "Someone cancelled – check your registrations." | W02, W03, W16, W17 | CR1 |
 
 ## What to observe
 
@@ -49,6 +50,7 @@ Partner team: ____________   Date: ____________   Observers: ____________
 | T9 | | | | | |
 | T10 | | | | | |
 | T11 | | | | | |
+| T12 | | | | | |
 
 ## Findings and changes
 

@@ -6,8 +6,9 @@
   <p><strong>Club:</strong> {{ event['club_name'] }}</p>
   <p><strong>Date:</strong> {{ event['event_date'] }} &nbsp; <strong>Time:</strong> {{ event['start_time'] }}–{{ event['end_time'] }}</p>
   <p><strong>Venue:</strong> {{ event['venue'] }}</p>
+  <p id="seats"><strong>Seats:</strong> {{ event['taken'] }} of {{ event['seat_limit'] }} taken{% if event['taken'] >= event['seat_limit'] %} (full: new registrations join the waiting list){% endif %}</p>
   <p>{{ event['description'] }}</p>
-  {% if reg %}<p id="reg-status"><strong>Your registration:</strong> {{ labels[reg['status']] }}</p>{% endif %}
+  {% if reg %}<p id="reg-status"><strong>Your registration:</strong> {{ labels[reg['status']] }}{% if position %} (position {{ position }} on the waiting list){% endif %}</p>{% endif %}
   <div class="actions">
     <form method="post" action="{{ url_for('main.register', event_id=event['event_id']) }}" class="inline">
       <input type="hidden" name="csrf_token" value="{{ csrf_token }}">

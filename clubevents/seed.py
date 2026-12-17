@@ -32,30 +32,33 @@ def seed(load_students: int = 0):
     t = now()
     events = [
         (1, "Intro to Git Workshop", (t + timedelta(days=3)).replace(hour=10, minute=0), 2, "Lab 101",
-         "Hands-on session on version control basics."),
+         "Hands-on session on version control basics.", 250),
         (1, "Competitive Programming Contest", (t + timedelta(hours=20)).replace(minute=0), 2, "Lab 204",
-         "Two-hour individual contest."),
+         "Two-hour individual contest.", 50),
         (2, "Line Follower Build Night", (t + timedelta(days=7)).replace(hour=14, minute=0), 3, "Workshop Hall",
-         "Build and test a line-following robot in teams."),
+         "Build and test a line-following robot in teams.", 2),
         (2, "Robotics Talk: Sensors", (t - timedelta(days=2)).replace(hour=11, minute=0), 1, "Seminar Room 2",
-         "Guest talk on sensors used in student robots."),
+         "Guest talk on sensors used in student robots.", 30),
     ]
-    for club_id, title, start, hours, venue, desc in events:
+    for club_id, title, start, hours, venue, desc, seats in events:
         start = start.replace(second=0, microsecond=0)
         if start.hour + hours > 23:  # keep each event within one day
             start = start.replace(hour=23 - hours, minute=0)
         end = start + timedelta(hours=hours)
         db.execute("INSERT INTO event (club_id, title, event_date, start_time, end_time, venue,"
-                   " description, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+                   " description, seat_limit, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
                    (club_id, title, start.strftime("%Y-%m-%d"), start.strftime("%H:%M"),
-                    end.strftime("%H:%M"), venue, desc,
+                    end.strftime("%H:%M"), venue, desc, seats,
                     t.strftime("%Y-%m-%d %H:%M:%S")))
     # Sample history for the past event (event 4) so the S10 report has data,
-    # and one registration for the contest (event 2) so the S7 reminder can be shown.
+    # one registration for the contest (event 2) so the S7 reminder can be shown, and
+    # (CR1) a full event 3 (2 seats) with two students on its waiting list.
     stamp = t.strftime("%Y-%m-%d %H:%M:%S")
     history = [(3, 4, "attended"), (4, 4, "attended"), (5, 4, "no_show"), (6, 4, "cancelled"),
-               (3, 2, "registered")]
-    for student_id, event_id, status in history:
+               (3, 2, "registered"),
+               (3, 3, "registered"), (4, 3, "registered"), (5, 3, "waitlisted"), (6, 3, "waitlisted")]
+    for n, (student_id, event_id, status) in enumerate(history):
+        stamp = (t + timedelta(seconds=n)).strftime("%Y-%m-%d %H:%M:%S")  # keeps waiting-list order
         db.execute("INSERT INTO registration (student_id, event_id, status, registered_at,"
                    " status_changed_at) VALUES (?, ?, ?, ?, ?)",
                    (student_id, event_id, status, stamp, None if status == "registered" else stamp))

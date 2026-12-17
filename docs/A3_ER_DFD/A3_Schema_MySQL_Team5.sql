@@ -1,6 +1,6 @@
 -- Club Event Registration (P5), Team 5
 -- MySQL 8 schema for MySQL Workbench (File > Import > Reverse Engineer MySQL Create Script).
--- Entities: Student, Club, Event, Registration. Version: week8-baseline (original requirements).
+-- Entities: Student, Club, Event, Registration. Version: post-week8-waitlist (original requirements + CR1).
 
 CREATE DATABASE IF NOT EXISTS club_event_registration;
 USE club_event_registration;
@@ -34,23 +34,27 @@ CREATE TABLE event (
     end_time     TIME         NOT NULL,
     venue        VARCHAR(150) NOT NULL,
     description  TEXT         NOT NULL,
+    seat_limit   INT          NOT NULL,                    -- CR1
     created_at   DATETIME     NOT NULL,
     PRIMARY KEY (event_id),
     KEY idx_event_date (event_date, start_time),
     CONSTRAINT fk_event_club FOREIGN KEY (club_id) REFERENCES club (club_id),
-    CONSTRAINT chk_event_times CHECK (end_time > start_time)
+    CONSTRAINT chk_event_times CHECK (end_time > start_time),
+    CONSTRAINT chk_event_seats CHECK (seat_limit > 0)
 ) ENGINE = InnoDB;
 
--- Registration states: registered, attended, cancelled, no_show.
+-- Registration states: registered, attended, cancelled, no_show, waitlisted (CR1).
+-- Waiting-list order: registered_at, then registration_id (first come, first served).
 -- uq_registration_student_event enforces NFR2 (no double registration).
 CREATE TABLE registration (
     registration_id   INT      NOT NULL AUTO_INCREMENT,
     student_id        INT      NOT NULL,
     event_id          INT      NOT NULL,
-    status            ENUM ('registered', 'attended', 'cancelled', 'no_show') NOT NULL DEFAULT 'registered',
+    status            ENUM ('registered', 'attended', 'cancelled', 'no_show', 'waitlisted') NOT NULL DEFAULT 'registered',
     registered_at     DATETIME NOT NULL,
     status_changed_at DATETIME NULL,
     reminder_sent_at  DATETIME NULL,
+    promoted_at       DATETIME NULL,                       -- CR1
     PRIMARY KEY (registration_id),
     UNIQUE KEY uq_registration_student_event (student_id, event_id),
     KEY idx_registration_event (event_id, status),

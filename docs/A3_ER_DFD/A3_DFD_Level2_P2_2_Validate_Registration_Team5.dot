@@ -7,6 +7,7 @@ digraph G {
   "p221" [label="2.2.1\nCheck event\nexists", shape=circle, style=filled, fillcolor="#eef3fb", color="#335a8c", fixedsize=true, width=1.75];
   "p222" [label="2.2.2\nCheck event\nnot ended", shape=circle, style=filled, fillcolor="#eef3fb", color="#335a8c", fixedsize=true, width=1.75];
   "p223" [label="2.2.3\nCheck not already\nregistered", shape=circle, style=filled, fillcolor="#eef3fb", color="#335a8c", fixedsize=true, width=1.75];
+  "p224" [label="2.2.4\nCheck free\nseats (CR1)", shape=circle, style=filled, fillcolor="#eef3fb", color="#335a8c", fixedsize=true, width=1.75];
   "p23" [label="2.3\nRecord\nregistration", shape=circle, style=filled, fillcolor="#eef3fb", color="#335a8c", fixedsize=true, width=1.75];
   "d3" [label=<<table border="0" cellspacing="0" cellpadding="0"><tr><td border="1" sides="TB" cellpadding="7">D3  Events</td></tr></table>>, shape=plaintext];
   "d4" [label=<<table border="0" cellspacing="0" cellpadding="0"><tr><td border="1" sides="TB" cellpadding="7">D4  Registrations</td></tr></table>>, shape=plaintext];
@@ -19,5 +20,9 @@ digraph G {
   "p222" -> "p223" [label=" request "];
   "d4" -> "p223" [label=" existing registration "];
   "p223" -> "student" [label=" refusal: already\nregistered (S3, NFR2) "];
-  "p223" -> "p23" [label=" valid request "];
+  "p223" -> "p224" [label=" request "];
+  "d3" -> "p224" [label=" seat limit "];
+  "d4" -> "p224" [label=" seats taken "];
+  "p224" -> "student" [label=" refusal: full and\nstarted "];
+  "p224" -> "p23" [label=" valid request +\nregistered / waitlisted "];
 }

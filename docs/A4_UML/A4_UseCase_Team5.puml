@@ -1,5 +1,5 @@
 @startuml A4_UseCase_Team5
-title Use Case Diagram - Club Event Registration (week8-baseline)
+title Use Case Diagram - Club Event Registration (post-week8-waitlist, CR1)
 skinparam defaultFontName Helvetica
 left to right direction
 skinparam usecase {
@@ -21,6 +21,8 @@ rectangle "Club Event Registration System" {
   usecase "UC7 View and download\nparticipant list (FR4, S9)" as UC7
   usecase "UC8 View event report\n(FR7, S10)" as UC8
   usecase "Verify event coordinator\n(NFR4)" as UCV
+  usecase "UC9 Join waiting list\n(CR1)" as UC9
+  usecase "UC10 Fill seat from\nwaiting list (CR1)" as UC10
 }
 
 Student --> UC2
@@ -35,6 +37,8 @@ UC5 <-- Clock
 UC6 <-- Clock : event end (no-shows)
 
 UC3 .> UC2 : <<extend>>
+UC9 .> UC3 : <<extend>>\n[event full]
+UC10 .> UC4 : <<extend>>\n[seat freed]
 UC6 .> UCV : <<include>>
 UC7 .> UCV : <<include>>
 UC8 .> UCV : <<include>>

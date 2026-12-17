@@ -9,19 +9,21 @@ digraph G {
   "p23" [label="2.3\nRecord\nregistration", shape=circle, style=filled, fillcolor="#eef3fb", color="#335a8c", fixedsize=true, width=1.75];
   "p24" [label="2.4\nValidate\ncancellation", shape=circle, style=filled, fillcolor="#eef3fb", color="#335a8c", fixedsize=true, width=1.75];
   "p25" [label="2.5\nRecord\ncancellation", shape=circle, style=filled, fillcolor="#eef3fb", color="#335a8c", fixedsize=true, width=1.75];
+  "p26" [label="2.6\nFill seat from\nwaiting list", shape=circle, style=filled, fillcolor="#eef3fb", color="#335a8c", fixedsize=true, width=1.75];
   "d2" [label=<<table border="0" cellspacing="0" cellpadding="0"><tr><td border="1" sides="TB" cellpadding="7">D2  Clubs</td></tr></table>>, shape=plaintext];
   "d3" [label=<<table border="0" cellspacing="0" cellpadding="0"><tr><td border="1" sides="TB" cellpadding="7">D3  Events</td></tr></table>>, shape=plaintext];
   "d4" [label=<<table border="0" cellspacing="0" cellpadding="0"><tr><td border="1" sides="TB" cellpadding="7">D4  Registrations</td></tr></table>>, shape=plaintext];
   "d3" -> "p21" [label=" events not yet ended "];
   "d2" -> "p21" [label=" club name "];
-  "p21" -> "student" [label=" upcoming events list "];
+  "d4" -> "p21" [label=" seats taken "];
+  "p21" -> "student" [label=" upcoming events list\nwith free seats "];
   "student" -> "p22" [label=" registration request "];
   "d3" -> "p22" [label=" event times "];
   "d4" -> "p22" [label=" existing registration "];
   "p22" -> "student" [label=" refusal (S3, S6) "];
-  "p22" -> "p23" [label=" valid request "];
-  "p23" -> "d4" [label=" status = registered "];
-  "p23" -> "student" [label=" registration confirmation "];
+  "p22" -> "p23" [label=" valid request\n+ seat available? "];
+  "p23" -> "d4" [label=" status = registered\nor waitlisted "];
+  "p23" -> "student" [label=" confirmation or\nwaiting-list place (CR1) "];
   "student" -> "p24" [label=" cancellation request "];
   "d3" -> "p24" [label=" event start time "];
   "d4" -> "p24" [label=" current status "];
@@ -29,4 +31,8 @@ digraph G {
   "p24" -> "p25" [label=" valid request "];
   "p25" -> "d4" [label=" status = cancelled "];
   "p25" -> "student" [label=" cancellation confirmation "];
+  "p25" -> "p26" [label=" freed seat "];
+  "d4" -> "p26" [label=" first waitlisted "];
+  "p26" -> "d4" [label=" status = registered\npromoted time "];
+  "p26" -> "student" [label=" seat offered (CR1) "];
 }

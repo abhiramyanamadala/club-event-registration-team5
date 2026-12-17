@@ -9,6 +9,7 @@
   <label>Start time <input id="start_time" name="start_time" type="time" value="{{ form.get('start_time', '') }}" required></label>
   <label>End time <input id="end_time" name="end_time" type="time" value="{{ form.get('end_time', '') }}" required></label>
   <label>Venue <input id="venue" name="venue" value="{{ form.get('venue', '') }}" required></label>
+  <label>Seat limit <input id="seat_limit" name="seat_limit" type="number" min="1" value="{{ form.get('seat_limit', '') }}" required></label>
   <label>Description <textarea id="description" name="description" rows="4" required>{{ form.get('description', '') }}</textarea></label>
   <button id="save-event" type="submit">Post event</button>
 </form>

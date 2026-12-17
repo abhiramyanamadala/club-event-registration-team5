@@ -19,10 +19,10 @@ digraph G {
   "d1" -> "p1" [label=" coordinator's club "];
   "p1" -> "d3" [label=" new event "];
   "student" -> "p2" [label=" event selection\nregistration / cancellation\nrequest (FR2, FR3) "];
-  "p2" -> "student" [label=" upcoming events\nresult or refusal "];
-  "d3" -> "p2" [label=" event details\nand times "];
+  "p2" -> "student" [label=" upcoming events and free seats\nresult, refusal or waiting-list place\nseat offered (CR1) "];
+  "d3" -> "p2" [label=" event details, times\nand seat limit "];
   "d2" -> "p2" [label=" club name "];
-  "p2" -> "d4" [label=" registration status "];
+  "p2" -> "d4" [label=" registration status\n(incl. waitlisted, promoted) "];
   "d4" -> "p2" [label=" existing\nregistration "];
   "d3" -> "p3" [label=" event start time "];
   "d4" -> "p3" [label=" registered students "];

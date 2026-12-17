@@ -1,5 +1,5 @@
 @startuml A4_State_Registration_Team5
-title Registration - State Transition Diagram (week8-baseline)
+title Registration - State Transition Diagram (post-week8-waitlist, CR1)
 skinparam defaultFontName Helvetica
 skinparam state {
   BackgroundColor #EEF3FB
@@ -7,9 +7,13 @@ skinparam state {
 }
 hide empty description
 
-[*] --> Registered : register [event exists and not ended\nand no earlier registration] / S2
+[*] --> Registered : register [event not ended, no earlier registration\nand a seat is free] / S2
+[*] --> Waitlisted : register [event not started, no earlier\nregistration and all seats taken] / CR1
+Waitlisted --> Registered : seatFreed [first in waiting-list order\nand event not started] / CR1
+Waitlisted --> Cancelled : cancel [before event start] / CR1
+Waitlisted --> [*] : eventEnds
 Registered --> Attended : markAttended [coordinator of the event's club\nand event not ended] / S8
-Registered --> Cancelled : cancel [before event start] / S4
+Registered --> Cancelled : cancel [before event start] / S4,\nfirst waitlisted student gets the seat
 Registered --> NoShow : eventEnds [not marked attended] / S8
 Registered : reminder sent one day before start (S7)
 state "No-show" as NoShow
@@ -22,5 +26,6 @@ note right of Registered
   S3 register again -> refused (NFR2)
   S5 cancel [after event start] -> refused
   S6 register [event ended] -> refused
+  CR1 register [full and event started] -> refused
 end note
 @enduml

@@ -17,11 +17,13 @@ ENTITIES = {
                 ("FK", "coordinator_of_club_id", "INT, nullable")],
     "Event": [("PK", "event_id", "INT"), ("FK", "club_id", "INT"), ("", "title", "VARCHAR(150)"),
               ("", "event_date", "DATE"), ("", "start_time", "TIME"), ("", "end_time", "TIME"),
-              ("", "venue", "VARCHAR(150)"), ("", "description", "TEXT"), ("", "created_at", "DATETIME")],
+              ("", "venue", "VARCHAR(150)"), ("", "description", "TEXT"), ("", "seat_limit", "INT, > 0 (CR1)"),
+              ("", "created_at", "DATETIME")],
     "Registration": [("PK", "registration_id", "INT"), ("FK", "student_id", "INT"), ("FK", "event_id", "INT"),
-                     ("", "status", "ENUM(registered, attended,\ncancelled, no_show)"),
+                     ("", "status", "ENUM(registered, attended,\ncancelled, no_show, waitlisted)"),
                      ("", "registered_at", "DATETIME"), ("", "status_changed_at", "DATETIME, nullable"),
-                     ("", "reminder_sent_at", "DATETIME, nullable")],
+                     ("", "reminder_sent_at", "DATETIME, nullable"),
+                     ("", "promoted_at", "DATETIME, nullable (CR1)")],
 }
 # (parent, child, parent end, child end, label) - crow's foot ends
 RELS = [
@@ -36,7 +38,7 @@ DRAWIO_END = {"one": "ERmandOne", "zero_one": "ERzeroToOne", "zero_many": "ERzer
 
 def er_png(base):
     lines = ['digraph ER {', '  graph [rankdir=LR, fontname="Helvetica", nodesep=1.0, ranksep=1.6, pad=0.4,'
-             ' labelloc=t, fontsize=16, label="ER Diagram - Club Event Registration (crow\'s foot notation)"];',
+             ' labelloc=t, fontsize=16, label="ER Diagram - Club Event Registration, post-Week 8 (crow\'s foot notation)"];',
              '  node [shape=plaintext, fontname="Helvetica", fontsize=11];',
              '  edge [fontname="Helvetica", fontsize=10, dir=both, color="#333333"];']
     for name, attrs in ENTITIES.items():
@@ -83,7 +85,7 @@ def er_drawio(base):
                      f'startArrow={DRAWIO_END[pe]};endArrow={DRAWIO_END[ce]};startFill=0;endFill=0;'
                      f'labelBackgroundColor=#ffffff;" edge="1" parent="1" source="{ids[p]}" target="{ids[c]}">'
                      '<mxGeometry relative="1" as="geometry"/></mxCell>')
-    cells.append('<mxCell id="title" value="ER Diagram - Club Event Registration (crow\'s foot notation)" '
+    cells.append('<mxCell id="title" value="ER Diagram - Club Event Registration, post-Week 8 (crow\'s foot notation)" '
                  'style="text;html=1;fontSize=16;fontStyle=1;" vertex="1" parent="1">'
                  '<mxGeometry x="40" y="10" width="700" height="30" as="geometry"/></mxCell>')
     base.with_suffix(".drawio").write_text(
@@ -107,9 +109,9 @@ DIAGRAMS = {
         nodes=[STU, ("p0", "0\nClub Event\nRegistration\nSystem", "bigprocess"), COO],
         edges=[
             ("student", "p0", "event selection\nregistration request\ncancellation request"),
-            ("p0", "student", "upcoming events list\nregistration / cancellation result\nreminder"),
-            ("coord", "p0", "event details\nattendance marks\nlist and report requests"),
-            ("p0", "coord", "event confirmation\nparticipant list\nevent report"),
+            ("p0", "student", "upcoming events list\nregistration / cancellation result\nwaiting-list place, seat offered\nreminder"),
+            ("coord", "p0", "event details with seat limit\nattendance marks\nlist and report requests"),
+            ("p0", "coord", "event confirmation\nparticipant list and waiting list\nevent report"),
         ]),
     "A3_DFD_Level0_Team5": dict(
         title="DFD Level 0 - Club Event Registration System",
@@ -121,9 +123,9 @@ DIAGRAMS = {
             ("coord", "p1", "event details (FR1)"), ("p1", "coord", "event confirmation"),
             ("d1", "p1", "coordinator's club"), ("p1", "d3", "new event"),
             ("student", "p2", "event selection\nregistration / cancellation\nrequest (FR2, FR3)"),
-            ("p2", "student", "upcoming events\nresult or refusal"),
-            ("d3", "p2", "event details\nand times"), ("d2", "p2", "club name"),
-            ("p2", "d4", "registration status"), ("d4", "p2", "existing\nregistration"),
+            ("p2", "student", "upcoming events and free seats\nresult, refusal or waiting-list place\nseat offered (CR1)"),
+            ("d3", "p2", "event details, times\nand seat limit"), ("d2", "p2", "club name"),
+            ("p2", "d4", "registration status\n(incl. waitlisted, promoted)"), ("d4", "p2", "existing\nregistration"),
             ("d3", "p3", "event start time"), ("d4", "p3", "registered students"),
             ("p3", "d4", "reminder sent time"), ("p3", "student", "reminder (FR6)"),
             ("coord", "p4", "attendance marks (FR5)"), ("p4", "coord", "attendance confirmation"),
@@ -137,7 +139,7 @@ DIAGRAMS = {
         nodes=[COO, ("p11", "1.1\nVerify\ncoordinator", "process"), ("p12", "1.2\nValidate event\ndetails", "process"),
                ("p13", "1.3\nStore event", "process"), D1, D3],
         edges=[
-            ("coord", "p11", "event details"), ("d1", "p11", "coordinator's club"),
+            ("coord", "p11", "event details\nand seat limit"), ("d1", "p11", "coordinator's club"),
             ("p11", "p12", "event details\n+ club"), ("p12", "coord", "validation error"),
             ("p12", "p13", "valid event"), ("p13", "d3", "new event"), ("p13", "coord", "event confirmation"),
         ]),
@@ -147,18 +149,20 @@ DIAGRAMS = {
         nodes=[STU, ("p21", "2.1\nList upcoming\nevents", "process"),
                ("p22", "2.2\nValidate\nregistration", "process"), ("p23", "2.3\nRecord\nregistration", "process"),
                ("p24", "2.4\nValidate\ncancellation", "process"), ("p25", "2.5\nRecord\ncancellation", "process"),
-               D2, D3, D4],
+               ("p26", "2.6\nFill seat from\nwaiting list", "process"), D2, D3, D4],
         edges=[
             ("d3", "p21", "events not yet ended"), ("d2", "p21", "club name"),
-            ("p21", "student", "upcoming events list"),
+            ("d4", "p21", "seats taken"), ("p21", "student", "upcoming events list\nwith free seats"),
             ("student", "p22", "registration request"), ("d3", "p22", "event times"),
             ("d4", "p22", "existing registration"), ("p22", "student", "refusal (S3, S6)"),
-            ("p22", "p23", "valid request"), ("p23", "d4", "status = registered"),
-            ("p23", "student", "registration confirmation"),
+            ("p22", "p23", "valid request\n+ seat available?"), ("p23", "d4", "status = registered\nor waitlisted"),
+            ("p23", "student", "confirmation or\nwaiting-list place (CR1)"),
             ("student", "p24", "cancellation request"), ("d3", "p24", "event start time"),
             ("d4", "p24", "current status"), ("p24", "student", "refusal (S5)"),
             ("p24", "p25", "valid request"), ("p25", "d4", "status = cancelled"),
             ("p25", "student", "cancellation confirmation"),
+            ("p25", "p26", "freed seat"), ("d4", "p26", "first waitlisted"), ("p26", "d4", "status = registered\npromoted time"),
+            ("p26", "student", "seat offered (CR1)"),
         ]),
     "A3_DFD_Level1_P3_Send_Reminders_Team5": dict(
         title="DFD Level 1 - Process 3.0 Send reminders",
@@ -203,6 +207,7 @@ DIAGRAMS = {
         nodes=[STU, ("p221", "2.2.1\nCheck event\nexists", "process"),
                ("p222", "2.2.2\nCheck event\nnot ended", "process"),
                ("p223", "2.2.3\nCheck not already\nregistered", "process"),
+               ("p224", "2.2.4\nCheck free\nseats (CR1)", "process"),
                ("p23", "2.3\nRecord\nregistration", "process"), D3, D4],
         edges=[
             ("student", "p221", "registration request"), ("d3", "p221", "event"),
@@ -211,7 +216,9 @@ DIAGRAMS = {
             ("p222", "student", "refusal: event ended (S6)"),
             ("p222", "p223", "request"), ("d4", "p223", "existing registration"),
             ("p223", "student", "refusal: already\nregistered (S3, NFR2)"),
-            ("p223", "p23", "valid request"),
+            ("p223", "p224", "request"), ("d3", "p224", "seat limit"), ("d4", "p224", "seats taken"),
+            ("p224", "student", "refusal: full and\nstarted"),
+            ("p224", "p23", "valid request +\nregistered / waitlisted"),
         ]),
     "A3_DFD_Level2_P2_4_Validate_Cancellation_Team5": dict(
         title="DFD Level 2 - Process 2.4 Validate cancellation",
@@ -220,7 +227,7 @@ DIAGRAMS = {
                ("p242", "2.4.2\nCheck event\nnot started", "process"),
                ("p25", "2.5\nRecord\ncancellation", "process"), D3, D4],
         edges=[
-            ("student", "p241", "cancellation request"), ("d4", "p241", "registration status"),
+            ("student", "p241", "cancellation request"), ("d4", "p241", "registration status\n(registered or waitlisted)"),
             ("p241", "student", "no active registration"),
             ("p241", "p242", "active registration"), ("d3", "p242", "event start time"),
             ("p242", "student", "refusal: event\nstarted (S5)"),

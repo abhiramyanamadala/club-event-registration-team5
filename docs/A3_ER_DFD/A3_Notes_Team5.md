@@ -1,6 +1,6 @@
 # Assessment 3 – Data model, context diagram and DFDs
 
-Version: `week8-baseline` (original requirements S1–S10, FR1–FR7, NFR1–NFR4). The Week 8 change (seat limit and waiting list) is not modelled here.
+Version: `post-week8-waitlist` (original requirements plus change request CR1: seat limit and waiting list). The pre-change versions of these files are on branch `week8-baseline` / tag `week8-baseline-v1.0`.
 
 ## Files
 
@@ -41,7 +41,7 @@ The unique key (student_id, event_id) on Registration enforces NFR2. The status 
 | Level 0 | Level 1 | Level 2 | Requirement |
 |---|---|---|---|
 | 1.0 Manage events | 1.1 Verify coordinator, 1.2 Validate event details, 1.3 Store event | – | FR1 |
-| 2.0 Manage registrations | 2.1 List upcoming events, 2.2 Validate registration, 2.3 Record registration, 2.4 Validate cancellation, 2.5 Record cancellation | 2.2.1–2.2.3, 2.4.1–2.4.2 | FR2, FR3, NFR2 |
+| 2.0 Manage registrations | 2.1 List upcoming events, 2.2 Validate registration, 2.3 Record registration, 2.4 Validate cancellation, 2.5 Record cancellation, 2.6 Fill seat from waiting list (CR1) | 2.2.1–2.2.4, 2.4.1–2.4.2 | FR2, FR3, NFR2, CR1 |
 | 3.0 Send reminders | 3.1 Find events starting within one day, 3.2 Select registered students, 3.3 Issue reminder | – | FR6 |
 | 4.0 Record attendance | 4.1 Verify event coordinator, 4.2 Mark attended, 4.3 Record no-shows at event end | – | FR5, NFR4 |
 | 5.0 Provide lists and reports | 5.1 Verify event coordinator, 5.2 Prepare participant list, 5.3 Prepare event report | – | FR4, FR7, NFR4 |
@@ -55,3 +55,14 @@ These attributes go beyond the four data items named in the problem statement. E
 3. **Event end_time:** FR1 only says "time", but S5 (started), S6 (ended) and S8 (no-shows at the end) need both a start and an end time.
 4. **Reminder channel:** the reminder is shown inside the system on the student's *My registrations* page and recorded in `reminder_sent_at`; no external email or messaging service is used, so the context diagram has no third external entity.
 5. **Cancelled is final:** a student who cancels cannot register again for the same event (follows the SRS state rules and NFR2).
+
+## Changes for CR1 (seat limit and waiting list)
+
+| Artefact | Change |
+|---|---|
+| Event | new attribute `seat_limit` (INT, greater than 0) |
+| Registration | new state value `waitlisted`; new attribute `promoted_at` |
+| Schema | `chk_event_seats`; ENUM extended; waiting-list order = `registered_at`, then `registration_id` |
+| Context diagram | flows now carry seat limit, waiting-list place, seat offered, waiting list |
+| DFD Level 0 / Level 1 (2.0) | new process 2.6 *Fill seat from waiting list*; 2.1 shows free seats |
+| DFD Level 2 (2.2) | new process 2.2.4 *Check free seats* |

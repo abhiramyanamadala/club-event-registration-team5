@@ -10,7 +10,7 @@ digraph G {
   "d3" [label=<<table border="0" cellspacing="0" cellpadding="0"><tr><td border="1" sides="TB" cellpadding="7">D3  Events</td></tr></table>>, shape=plaintext];
   "d4" [label=<<table border="0" cellspacing="0" cellpadding="0"><tr><td border="1" sides="TB" cellpadding="7">D4  Registrations</td></tr></table>>, shape=plaintext];
   "student" -> "p241" [label=" cancellation request "];
-  "d4" -> "p241" [label=" registration status "];
+  "d4" -> "p241" [label=" registration status\n(registered or waitlisted) "];
   "p241" -> "student" [label=" no active registration "];
   "p241" -> "p242" [label=" active registration "];
   "d3" -> "p242" [label=" event start time "];

@@ -1,5 +1,5 @@
 @startuml A4_State_Event_Team5
-title Event - State Transition Diagram (week8-baseline)
+title Event - State Transition Diagram (post-week8-waitlist, CR1)
 skinparam defaultFontName Helvetica
 skinparam state {
   BackgroundColor #EEF3FB
@@ -10,9 +10,11 @@ hide empty description
 [*] --> Upcoming : createEvent [valid details,\nstart in the future] / S1
 Upcoming --> InProgress : startTimeReached
 Upcoming : registration and cancellation allowed (S2, S4)
+Upcoming : full -> new registrations join the waiting list (CR1)
+Upcoming : cancelled seat -> first waitlisted student registered (CR1)
 Upcoming : reminders issued 24 h before start (S7)
 state "In progress" as InProgress
-InProgress : registration allowed, cancellation refused (S5)
+InProgress : registration allowed while seats are free; cancellation refused (S5)
 InProgress : attendance marked at the door (S8)
 InProgress --> Ended : endTimeReached / remaining Registered -> No-show
 Ended : registration refused (S6)
