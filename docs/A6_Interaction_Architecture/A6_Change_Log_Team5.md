@@ -29,6 +29,7 @@ Branch: `post-week8-waitlist`, created from tag `week8-baseline-v1.0` (commit `b
 | CH-03 | 2026-12-17 | New Registration state Waitlisted; waiting-list order; promotion to Registered | CR1.3–CR1.7 | services.py, A4_State_Registration, A4_State_Event, A4_UseCase (UC9, UC10), A4_UseCase_Flows, A3 DFD Level 0, Level 1 (2.0, new 2.6), Level 2 (2.2, new 2.2.4) (v2.0) | post-week8-waitlist | `5d4f990` |
 | CH-04 | 2026-12-17 | Waiting list shown to coordinator, in CSV and reports | CR1.8 | views.py, templates, A5 wireframes W02, W03, W12, W13, W14, new W16, W17, storyboard SB8 (v2.0) | post-week8-waitlist | `5d4f990` |
 | CH-05 | 2026-12-17 | Tests for CR1 and regression tests for S1–S10 | Show original behaviour still works | tests/test_waitlist.py (new), tests/test_scenarios.py (unchanged, run as regression), Selenium TC14–TC15, JMeter event default (v2.0) | post-week8-waitlist | `5d4f990` |
+| CH-07 | 2026-12-17 | Demo data: waiting-list entries dated before new registrations; faculty name added to the estimate sheet | Keep the seeded waiting-list order correct in the demo; faculty name confirmed by the course schedule | seed.py, A2_Estimate_Sheet (v2.1) | post-week8-waitlist | next commit |
 | CH-06 | 2026-12-17 | Sequence diagrams for main flows and the changed flow; package, component and deployment diagrams | Assessment 6 | docs/A6_Interaction_Architecture (v1.0) | post-week8-waitlist | this commit |
 
 ## Version-control record

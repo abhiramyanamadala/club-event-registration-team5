@@ -58,7 +58,7 @@ def seed(load_students: int = 0):
                (3, 2, "registered"),
                (3, 3, "registered"), (4, 3, "registered"), (5, 3, "waitlisted"), (6, 3, "waitlisted")]
     for n, (student_id, event_id, status) in enumerate(history):
-        stamp = (t + timedelta(seconds=n)).strftime("%Y-%m-%d %H:%M:%S")  # keeps waiting-list order
+        stamp = (t - timedelta(hours=1) + timedelta(seconds=n)).strftime("%Y-%m-%d %H:%M:%S")  # keeps waiting-list order
         db.execute("INSERT INTO registration (student_id, event_id, status, registered_at,"
                    " status_changed_at) VALUES (?, ?, ?, ?, ?)",
                    (student_id, event_id, status, stamp, None if status == "registered" else stamp))

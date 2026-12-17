@@ -46,7 +46,8 @@ def sheet_overview(wb):
     ws["A1"] = "Club Event Registration (P5) - Size, Effort and Schedule Estimate"
     ws["A1"].font = TITLE
     rows = [
-        ("Course", "BCSE301P Software Engineering Lab"),
+        ("Course", "BCSE301P Software Engineering Lab (slot L13+L14), Winter Semester 2026-27"),
+        ("Faculty", "Dr. Kalaavathi B"),
         ("Team", "Team 5: Aryan Nair (24BDS0320), Sai Yatin (24BCE2327), Abhiram (24BDS0322), "
                  "Navaneeth (24BDS0295), Keshav (24BCE2919)"),
         ("Scope", "Original requirements FR1-FR7 and NFR1-NFR4, scenarios S1-S10, data items Student, Club, "
