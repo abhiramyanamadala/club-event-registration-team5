@@ -9,12 +9,8 @@
 | 2026-12-17 | `78af9e5` | Add Assessment 3: ER diagram, MySQL schema, context diagram and DFDs (levels 0-2) | docs/A3_ER_DFD/ |
 | 2026-12-17 | `10a9e84` | Add Assessment 4: state, use case and class models with use case flows | docs/A4_UML/ |
 
-The final baseline commit hash and the `week8-baseline-v1.0` tag are recorded here at the Week 8 demonstration.
+**Baseline frozen.** Tag `week8-baseline-v1.0` marks the commit that adds this line (the last commit on `week8-baseline` before post-change work). Run `git rev-parse week8-baseline-v1.0` to see its full hash.
 
 ## Branch: post-week8-waitlist (Version 2)
 
-Not created yet. It will be created from the `week8-baseline-v1.0` tag once the client's change request (seat limit and waiting list) and its detailed rules are approved:
-
-```bash
-git checkout -b post-week8-waitlist week8-baseline-v1.0
-```
+Created from the `week8-baseline-v1.0` tag; see the version log on that branch.

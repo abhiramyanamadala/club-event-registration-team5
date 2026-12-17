@@ -7,8 +7,8 @@ BCSE301P Software Engineering Lab project. A web system where a club coordinator
 | Branch / tag | What it holds |
 |---|---|
 | `week8-baseline` | **Version 1.** Original requirements only: S1–S10, FR1–FR7, NFR1–NFR4. All work up to the Week 8 demonstration goes here. No seat limit or waiting list. |
-| `week8-baseline-v1.0` (tag, created at the Week 8 demonstration) | The frozen baseline commit. |
-| `post-week8-waitlist` (created after the change request is approved) | **Version 2.** Branched from the `week8-baseline-v1.0` tag; adds the seat limit and waiting list. Never merged back into `week8-baseline`. |
+| `week8-baseline-v1.0` (tag) | The frozen baseline commit. Check it out to reproduce the Week 8 demonstration exactly. |
+| `post-week8-waitlist` | **Version 2.** Branched from the `week8-baseline-v1.0` tag; adds the seat limit and waiting list. Never merged back into `week8-baseline`. |
 
 See [docs/VERSION_LOG.md](docs/VERSION_LOG.md) for commit hashes.
 
