@@ -61,5 +61,6 @@ docs/
   A2_WBS_Estimation/   WBS charts (4 views), estimate sheet, method guide
   A3_ER_DFD/           ER diagram, MySQL schema, context diagram, DFDs
   A4_UML/              state, use case and class diagrams, use case flows
+  A5_Storyboard_UI/    wireframes (HTML source + PNG), storyboards, partner test plan
   tools/               scripts that regenerate the diagrams and the estimate sheet
 ```
