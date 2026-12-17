@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Club Event Registration{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="{{ url_for('main.index') }}">Club Event Registration</a>
+  {% if g.user %}
+  <nav>
+    <a id="nav-events" href="{{ url_for('main.index') }}">Upcoming events</a>
+    <a id="nav-my" href="{{ url_for('main.my_registrations') }}">My registrations</a>
+    {% if g.user['coordinator_of_club_id'] %}
+    <a id="nav-coord" href="{{ url_for('main.coordinator_home') }}">My club</a>
+    <a id="nav-reports" href="{{ url_for('main.reports') }}">Reports</a>
+    {% endif %}
+    <form method="post" action="{{ url_for('main.logout') }}" class="inline">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <button id="logout" type="submit" class="link">Sign out ({{ g.user['register_no'] }})</button>
+    </form>
+  </nav>
+  {% endif %}
+</header>
+<main>
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for cat, msg in messages %}<p class="flash {{ cat }}" role="alert">{{ msg }}</p>{% endfor %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</main>
+</body>
+</html>

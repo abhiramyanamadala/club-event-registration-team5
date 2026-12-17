@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Create event{% endblock %}
+{% block content %}
+<h1>Create event</h1>
+<form method="post" class="card narrow">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <label>Title <input id="title" name="title" value="{{ form.get('title', '') }}" required></label>
+  <label>Date <input id="event_date" name="event_date" type="date" value="{{ form.get('event_date', '') }}" required></label>
+  <label>Start time <input id="start_time" name="start_time" type="time" value="{{ form.get('start_time', '') }}" required></label>
+  <label>End time <input id="end_time" name="end_time" type="time" value="{{ form.get('end_time', '') }}" required></label>
+  <label>Venue <input id="venue" name="venue" value="{{ form.get('venue', '') }}" required></label>
+  <label>Description <textarea id="description" name="description" rows="4" required>{{ form.get('description', '') }}</textarea></label>
+  <button id="save-event" type="submit">Post event</button>
+</form>
+{% endblock %}

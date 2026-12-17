@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}My registrations{% endblock %}
+{% block content %}
+<h1>My registrations</h1>
+{% for r in reminders %}
+  <p class="flash reminder" id="reminder-{{ r['event_id'] }}">Reminder: <strong>{{ r['title'] }}</strong> starts on {{ r['event_date'] }} at {{ r['start_time'] }}, {{ r['venue'] }}.</p>
+{% endfor %}
+{% if not regs %}<p>You have not registered for any events.</p>{% endif %}
+<table id="my-registrations">
+  <thead><tr><th>Event</th><th>Club</th><th>Date</th><th>Time</th><th>Status</th></tr></thead>
+  <tbody>
+  {% for r in regs %}
+    <tr><td><a href="{{ url_for('main.event_detail', event_id=r['event_id']) }}">{{ r['title'] }}</a></td>
+      <td>{{ r['club_name'] }}</td><td>{{ r['event_date'] }}</td>
+      <td>{{ r['start_time'] }}–{{ r['end_time'] }}</td><td>{{ labels[r['status']] }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

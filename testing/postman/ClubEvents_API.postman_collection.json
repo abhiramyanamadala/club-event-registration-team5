@@ -1,0 +1,36 @@
+{
+  "info": {
+    "name": "Club Event Registration - Team 5 (week8-baseline)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [{ "key": "baseUrl", "value": "http://127.0.0.1:5000" }],
+  "item": [
+    {
+      "name": "Health check",
+      "request": { "method": "GET", "url": "{{baseUrl}}/health" },
+      "event": [{ "listen": "test", "script": { "exec": [
+        "pm.test('status 200', () => pm.response.to.have.status(200));",
+        "pm.test('status ok', () => pm.expect(pm.response.json().status).to.eql('ok'));"
+      ]}}]
+    },
+    {
+      "name": "Upcoming events (FR2, NFR3)",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/events" },
+      "event": [{ "listen": "test", "script": { "exec": [
+        "pm.test('status 200', () => pm.response.to.have.status(200));",
+        "pm.test('responds within 2 s (NFR3)', () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+        "pm.test('every event has title, date, time and venue (FR1)', () => {",
+        "  pm.response.json().forEach(e => { pm.expect(e).to.have.keys('event_id','club_name','title','event_date','start_time','end_time','venue'); });",
+        "});"
+      ]}}]
+    },
+    {
+      "name": "Participant list without sign-in is refused (NFR4)",
+      "request": { "method": "GET", "url": "{{baseUrl}}/coordinator/events/1/participants.csv" },
+      "protocolProfileBehavior": { "followRedirects": false },
+      "event": [{ "listen": "test", "script": { "exec": [
+        "pm.test('redirects to sign-in', () => { pm.response.to.have.status(302); pm.expect(pm.response.headers.get('Location')).to.include('/login'); });"
+      ]}}]
+    }
+  ]
+}

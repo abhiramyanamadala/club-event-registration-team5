@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Upcoming events{% endblock %}
+{% block content %}
+<h1>Upcoming events</h1>
+{% if not events %}<p>No upcoming events.</p>{% endif %}
+<table id="event-list">
+  <thead><tr><th>Event</th><th>Club</th><th>Date</th><th>Time</th><th>Venue</th></tr></thead>
+  <tbody>
+  {% for e in events %}
+    <tr>
+      <td><a href="{{ url_for('main.event_detail', event_id=e['event_id']) }}">{{ e['title'] }}</a>
+        {% if e['started'] %}<span class="tag">In progress</span>{% endif %}</td>
+      <td>{{ e['club_name'] }}</td><td>{{ e['event_date'] }}</td>
+      <td>{{ e['start_time'] }}–{{ e['end_time'] }}</td><td>{{ e['venue'] }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

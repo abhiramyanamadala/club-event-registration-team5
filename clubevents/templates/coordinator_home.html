@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}{{ club['name'] }}{% endblock %}
+{% block content %}
+<h1>{{ club['name'] }}</h1>
+<p><a id="new-event" class="button" href="{{ url_for('main.create_event') }}">Create event</a></p>
+<table id="club-events">
+  <thead><tr><th>Event</th><th>Date</th><th>Time</th><th>Venue</th><th></th></tr></thead>
+  <tbody>
+  {% for e in events %}
+    <tr><td>{{ e['title'] }}{% if e['ended'] %} <span class="tag">Ended</span>{% endif %}</td>
+      <td>{{ e['event_date'] }}</td><td>{{ e['start_time'] }}–{{ e['end_time'] }}</td><td>{{ e['venue'] }}</td>
+      <td><a href="{{ url_for('main.participants', event_id=e['event_id']) }}">Participants</a> ·
+          <a href="{{ url_for('main.event_report', event_id=e['event_id']) }}">Report</a></td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

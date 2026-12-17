@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+instance/
+*.sqlite
+.env
+.pytest_cache/
+jmeter.log
+results/*.jtl
+results/html/

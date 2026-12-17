@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Participants{% endblock %}
+{% block content %}
+<h1>Participants: {{ event['title'] }}</h1>
+<p>{{ event['event_date'] }}, {{ event['start_time'] }}–{{ event['end_time'] }}, {{ event['venue'] }}</p>
+<p><a id="download" class="button" href="{{ url_for('main.participants_csv', event_id=event['event_id']) }}">Download list (CSV)</a>
+   <a class="button secondary" href="{{ url_for('main.event_report', event_id=event['event_id']) }}">Event report</a></p>
+{% if not rows %}<p>No students have registered yet.</p>{% endif %}
+<table id="participants">
+  <thead><tr><th>Register number</th><th>Name</th><th>Status</th><th>Attendance</th></tr></thead>
+  <tbody>
+  {% for r in rows %}
+    <tr><td>{{ r['register_no'] }}</td><td>{{ r['name'] }}</td><td>{{ labels[r['status']] }}</td>
+      <td>{% if r['status'] == 'registered' and not event['ended'] %}
+        <form method="post" action="{{ url_for('main.mark_attended', event_id=event['event_id'], registration_id=r['registration_id']) }}" class="inline">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+          <button id="attend-{{ r['register_no'] }}" type="submit">Mark attended</button>
+        </form>{% endif %}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

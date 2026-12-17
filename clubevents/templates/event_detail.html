@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}{{ event['title'] }}{% endblock %}
+{% block content %}
+<h1 id="event-title">{{ event['title'] }}</h1>
+<div class="card">
+  <p><strong>Club:</strong> {{ event['club_name'] }}</p>
+  <p><strong>Date:</strong> {{ event['event_date'] }} &nbsp; <strong>Time:</strong> {{ event['start_time'] }}–{{ event['end_time'] }}</p>
+  <p><strong>Venue:</strong> {{ event['venue'] }}</p>
+  <p>{{ event['description'] }}</p>
+  {% if reg %}<p id="reg-status"><strong>Your registration:</strong> {{ labels[reg['status']] }}</p>{% endif %}
+  <div class="actions">
+    <form method="post" action="{{ url_for('main.register', event_id=event['event_id']) }}" class="inline">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <button id="register" type="submit">Register</button>
+    </form>
+    <form method="post" action="{{ url_for('main.cancel', event_id=event['event_id']) }}" class="inline">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <button id="cancel" type="submit" class="secondary">Cancel registration</button>
+    </form>
+  </div>
+</div>
+{% endblock %}
