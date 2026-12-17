@@ -1,0 +1,30 @@
+@startuml
+title Component Diagram - working slice (post-week8-waitlist)
+skinparam defaultFontName Helvetica
+skinparam componentStyle uml2
+actor Student
+actor "Club Coordinator" as Coord
+node "Web browser" {
+  [HTML pages] as UI
+}
+component "Flask web application" as App {
+  component "Web controller\n(views.py)" as Web
+  component "JSON API\n(/api/events, /health)" as API
+  component "Business rules\n(services.py)" as Svc
+  component "Access control\n(require_owner, NFR4)" as Acc
+  component "Timed jobs\n(run_jobs: reminders S7,\nno-shows S8)" as Jobs
+  component "Data access\n(db.py)" as DA
+}
+database "SQLite database\n(club, student, event,\nregistration)" as DB
+Student --> UI
+Coord --> UI
+UI --> Web : HTTP (HTML forms)
+UI ..> API : HTTP (JSON)
+Web --> Svc : register, cancel,\ncreate, attend, report
+API --> Svc : upcoming_events
+Web --> Jobs : before each request
+Svc --> Acc
+Svc --> DA
+Jobs --> DA
+DA --> DB : SQL
+@enduml

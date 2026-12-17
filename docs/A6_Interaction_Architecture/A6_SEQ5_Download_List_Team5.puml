@@ -1,0 +1,26 @@
+@startuml
+title Sequence: Download participant list (S9, FR4, NFR4)
+skinparam defaultFontName Helvetica
+skinparam sequenceParticipantBackgroundColor #EEF3FB
+skinparam sequenceParticipantBorderColor #335A8C
+autonumber
+actor "Club Coordinator" as C
+participant "Browser" as B
+participant "views\n(participants_csv)" as V
+participant "services\n(ReportService)" as S
+participant "AccessPolicy" as A
+database "SQLite" as D
+C -> B : press Download list (CSV)
+B -> V : GET /coordinator/events/{id}/participants.csv
+V -> S : participants_csv(user, event_id)
+S -> A : require_owner(user, event)
+alt another club's coordinator (S9)
+  A --> V : AccessDenied
+  V --> B : 403 Access denied
+else owner
+  S -> D : SELECT registrations + students
+  S -> D : SELECT waiting list (CR1)
+  S --> V : CSV text
+  V --> B : file participants_event_{id}.csv
+end
+@enduml

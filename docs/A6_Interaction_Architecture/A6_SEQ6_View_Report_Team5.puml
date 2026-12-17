@@ -1,0 +1,20 @@
+@startuml
+title Sequence: View event report (S10, FR7)
+skinparam defaultFontName Helvetica
+skinparam sequenceParticipantBackgroundColor #EEF3FB
+skinparam sequenceParticipantBorderColor #335A8C
+autonumber
+actor "Club Coordinator" as C
+participant "Browser" as B
+participant "views\n(event_report)" as V
+participant "services\n(ReportService)" as S
+participant "AccessPolicy" as A
+database "SQLite" as D
+C -> B : open Report
+B -> V : GET /coordinator/events/{id}/report
+V -> S : event_report(user, event_id)
+S -> A : require_owner(user, event)
+S -> D : SELECT status, COUNT(*) GROUP BY status
+S --> V : counts per status, total
+V --> B : report page
+@enduml

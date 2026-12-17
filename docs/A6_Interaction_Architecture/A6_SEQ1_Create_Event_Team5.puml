@@ -1,0 +1,25 @@
+@startuml
+title Sequence: Create event (S1, FR1, CR1 seat limit)
+skinparam defaultFontName Helvetica
+skinparam sequenceParticipantBackgroundColor #EEF3FB
+skinparam sequenceParticipantBorderColor #335A8C
+autonumber
+actor "Club Coordinator" as C
+participant "Browser" as B
+participant "views\n(create_event)" as V
+participant "services\n(EventService)" as S
+database "SQLite\n(event)" as D
+C -> B : fill title, date, times, venue,\ndescription, seat limit
+B -> V : POST /coordinator/events/new
+V -> S : create_event(coordinator, details, seat_limit)
+S -> S : check coordinator, fields,\ntimes, seat limit >= 1
+alt details valid
+  S -> D : INSERT event
+  D --> S : event_id
+  S --> V : event_id
+  V --> B : redirect to participant list\n"Event created"
+else invalid
+  S --> V : RuleError(message)
+  V --> B : form with error message
+end
+@enduml

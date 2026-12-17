@@ -1,0 +1,27 @@
+@startuml
+title Deployment Diagram - working slice (post-week8-waitlist)
+skinparam defaultFontName Helvetica
+node "Student / coordinator device" as Client <<device>> {
+  node "Web browser" <<execution environment>> {
+    artifact "HTML pages, style.css"
+  }
+}
+node "Application server" as Server <<device>> {
+  node "Python 3 runtime" <<execution environment>> {
+    node "Flask (WSGI server)" <<execution environment>> {
+      artifact "clubevents package" as Pkg
+    }
+  }
+  database "clubevents.sqlite\n(instance/ folder)" as DB
+}
+node "Test machine" as Tester <<device>> {
+  artifact "PyTest suite"
+  artifact "Selenium WebDriver + Chrome"
+  artifact "Apache JMeter plan"
+  artifact "Postman collection"
+  artifact "OWASP ZAP"
+}
+Client -- Server : HTTP :5000
+Pkg -- DB : SQLite file access
+Tester -- Server : HTTP :5000
+@enduml

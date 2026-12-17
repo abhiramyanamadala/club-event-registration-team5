@@ -1,0 +1,26 @@
+@startuml
+title Sequence: Register for an event (S2, S3, S6, FR2, NFR2) - baseline flow
+skinparam defaultFontName Helvetica
+skinparam sequenceParticipantBackgroundColor #EEF3FB
+skinparam sequenceParticipantBorderColor #335A8C
+autonumber
+actor Student as U
+participant "Browser" as B
+participant "views\n(register)" as V
+participant "services\n(RegistrationService)" as S
+database "SQLite" as D
+U -> B : press Register
+B -> V : POST /events/{id}/register
+V -> S : register(student, event_id)
+S -> D : SELECT event (times)
+S -> D : SELECT registration (student, event)
+alt event ended (S6)
+  S --> V : RuleError("event has already ended")
+else already registered (S3, NFR2)
+  S --> V : RuleError("already registered")
+else valid
+  S -> D : INSERT registration (status = registered)
+  S --> V : REGISTERED
+end
+V --> B : event page with message
+@enduml

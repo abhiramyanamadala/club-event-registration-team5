@@ -1,0 +1,25 @@
+@startuml
+title Sequence: Cancel registration (S4, S5, FR3)
+skinparam defaultFontName Helvetica
+skinparam sequenceParticipantBackgroundColor #EEF3FB
+skinparam sequenceParticipantBorderColor #335A8C
+autonumber
+actor Student as U
+participant "Browser" as B
+participant "views\n(cancel)" as V
+participant "services\n(RegistrationService)" as S
+database "SQLite" as D
+U -> B : press Cancel registration
+B -> V : POST /events/{id}/cancel
+V -> S : cancel(student, event_id)
+S -> D : SELECT event, registration
+alt no active registration
+  S --> V : RuleError("no active registration")
+else event started (S5)
+  S --> V : RuleError("event has already started")
+else before start (S4)
+  S -> D : UPDATE registration SET status = cancelled
+  S --> V : ok
+end
+V --> B : event page with message
+@enduml

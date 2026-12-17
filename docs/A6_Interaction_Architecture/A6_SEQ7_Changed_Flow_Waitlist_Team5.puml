@@ -1,0 +1,40 @@
+@startuml
+title Sequence: CHANGED FLOW (CR1) - register for a full event, then a cancelled seat is filled
+skinparam defaultFontName Helvetica
+skinparam sequenceParticipantBackgroundColor #EEF3FB
+skinparam sequenceParticipantBorderColor #335A8C
+autonumber
+actor "Student A\n(holds a seat)" as A
+actor "Student W\n(wants a seat)" as W
+participant "views" as V
+participant "services\n(RegistrationService)" as S
+database "SQLite" as D
+== Student W registers for a full event ==
+W -> V : POST /events/{id}/register
+V -> S : register(W, event_id)
+S -> D : BEGIN IMMEDIATE
+S -> D : SELECT event (seat_limit, seats taken)
+S -> D : SELECT registration (W, event)
+alt seats taken >= seat_limit and event not started
+  S -> D : INSERT registration (status = waitlisted)
+  S -> D : COMMIT
+  S --> V : WAITLISTED
+  V -> S : waitlist_position(event_id, reg)
+  V --> W : "Event is full. You are number n on the waiting list."
+else seats taken >= seat_limit and event started
+  S --> V : RuleError("full and has already started")
+end
+== Student A cancels before the start ==
+A -> V : POST /events/{id}/cancel
+V -> S : cancel(A, event_id)
+S -> D : BEGIN IMMEDIATE
+S -> D : UPDATE A -> cancelled
+S -> S : fill_seats(event_id)
+S -> D : SELECT first waitlisted\nORDER BY registered_at, registration_id
+S -> D : UPDATE W -> registered,\npromoted_at = now
+S -> D : COMMIT
+V --> A : "Your registration has been cancelled."
+== later ==
+W -> V : GET /my-registrations
+V --> W : "A seat became free: you are now registered"
+@enduml

@@ -1,0 +1,40 @@
+@startuml
+title Package Diagram - Club Event Registration (post-week8-waitlist)
+skinparam defaultFontName Helvetica
+skinparam packageStyle rectangle
+package "clubevents" {
+  package "presentation" {
+    [views (Blueprint main)]
+    [templates (Jinja2 HTML)]
+    [static (CSS)]
+  }
+  package "application" {
+    [services\nEventService, RegistrationService,\nAttendanceService, ReminderService,\nReportService, AccessPolicy]
+  }
+  package "domain" {
+    [Club, Student, Event,\nRegistration, RegistrationStatus]
+  }
+  package "data" {
+    [db (connection, init-db)]
+    [schema.sql]
+    [seed (demo data, run-jobs)]
+  }
+}
+package "tests" {
+  [PyTest unit and functional]
+}
+package "testing" {
+  [Selenium] 
+  [JMeter]
+  [Postman]
+}
+[views (Blueprint main)] ..> [services\nEventService, RegistrationService,\nAttendanceService, ReminderService,\nReportService, AccessPolicy]
+[views (Blueprint main)] ..> [templates (Jinja2 HTML)]
+[services\nEventService, RegistrationService,\nAttendanceService, ReminderService,\nReportService, AccessPolicy] ..> [Club, Student, Event,\nRegistration, RegistrationStatus]
+[services\nEventService, RegistrationService,\nAttendanceService, ReminderService,\nReportService, AccessPolicy] ..> [db (connection, init-db)]
+[db (connection, init-db)] ..> [schema.sql]
+[PyTest unit and functional] ..> [views (Blueprint main)]
+[Selenium] ..> [views (Blueprint main)] : HTTP
+[JMeter] ..> [views (Blueprint main)] : HTTP
+[Postman] ..> [views (Blueprint main)] : HTTP /api
+@enduml

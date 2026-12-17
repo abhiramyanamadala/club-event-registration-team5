@@ -1,0 +1,28 @@
+@startuml
+title Sequence: Mark attendance and no-shows (S8, FR5, NFR4)
+skinparam defaultFontName Helvetica
+skinparam sequenceParticipantBackgroundColor #EEF3FB
+skinparam sequenceParticipantBorderColor #335A8C
+autonumber
+actor "Club Coordinator" as C
+participant "Browser" as B
+participant "views" as V
+participant "services\n(AttendanceService)" as S
+participant "AccessPolicy" as A
+database "SQLite" as D
+participant "Clock\n(run_jobs)" as K
+C -> B : press Mark attended
+B -> V : POST /coordinator/events/{id}/attend/{reg}
+V -> S : mark_attended(user, event_id, reg_id)
+S -> A : require_owner(user, event)
+alt not this club's coordinator
+  A --> V : AccessDenied
+  V --> B : 403 Access denied
+else owner
+  S -> D : UPDATE registration SET status = attended
+  V --> B : participant list "Marked as attended"
+end
+== when the event ends ==
+K -> S : close_ended_events()
+S -> D : UPDATE registered -> no_show\nfor ended events
+@enduml

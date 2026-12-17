@@ -14,6 +14,6 @@
 
 **Baseline frozen.** Tag `week8-baseline-v1.0` marks the commit that adds this line (the last commit on `week8-baseline` before post-change work). Run `git rev-parse week8-baseline-v1.0` to see its full hash.
 
-## Branch: post-week8-waitlist (Version 2)
+## Branch: post-week8-waitlist (Version 2 – CR1 seat limit and waiting list)
 
-Created from the `week8-baseline-v1.0` tag; see the version log on that branch.
+Created from tag `week8-baseline-v1.0`. Full change log: [A6_Change_Log_Team5.md](A6_Interaction_Architecture/A6_Change_Log_Team5.md).
