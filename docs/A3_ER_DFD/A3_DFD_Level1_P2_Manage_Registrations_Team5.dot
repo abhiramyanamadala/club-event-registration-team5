@@ -1,0 +1,32 @@
+digraph G {
+  graph [rankdir=LR, fontname="Helvetica", nodesep=0.35, ranksep=0.6, pad=0.3];
+  node [fontname="Helvetica", fontsize=11, margin="0.15,0.08"];
+  edge [fontname="Helvetica", fontsize=9, color="#333333", arrowsize=0.7];
+  labelloc=t; fontsize=16; label="DFD Level 1 - Process 2.0 Manage registrations";
+  "student" [label="Student", shape=box, style=filled, fillcolor="#fdf2e0", color="#8c5a1f", width=1.6, height=0.8];
+  "p21" [label="2.1\nList upcoming\nevents", shape=circle, style=filled, fillcolor="#eef3fb", color="#335a8c", fixedsize=true, width=1.75];
+  "p22" [label="2.2\nValidate\nregistration", shape=circle, style=filled, fillcolor="#eef3fb", color="#335a8c", fixedsize=true, width=1.75];
+  "p23" [label="2.3\nRecord\nregistration", shape=circle, style=filled, fillcolor="#eef3fb", color="#335a8c", fixedsize=true, width=1.75];
+  "p24" [label="2.4\nValidate\ncancellation", shape=circle, style=filled, fillcolor="#eef3fb", color="#335a8c", fixedsize=true, width=1.75];
+  "p25" [label="2.5\nRecord\ncancellation", shape=circle, style=filled, fillcolor="#eef3fb", color="#335a8c", fixedsize=true, width=1.75];
+  "d2" [label=<<table border="0" cellspacing="0" cellpadding="0"><tr><td border="1" sides="TB" cellpadding="7">D2  Clubs</td></tr></table>>, shape=plaintext];
+  "d3" [label=<<table border="0" cellspacing="0" cellpadding="0"><tr><td border="1" sides="TB" cellpadding="7">D3  Events</td></tr></table>>, shape=plaintext];
+  "d4" [label=<<table border="0" cellspacing="0" cellpadding="0"><tr><td border="1" sides="TB" cellpadding="7">D4  Registrations</td></tr></table>>, shape=plaintext];
+  "d3" -> "p21" [label=" events not yet ended "];
+  "d2" -> "p21" [label=" club name "];
+  "p21" -> "student" [label=" upcoming events list "];
+  "student" -> "p22" [label=" registration request "];
+  "d3" -> "p22" [label=" event times "];
+  "d4" -> "p22" [label=" existing registration "];
+  "p22" -> "student" [label=" refusal (S3, S6) "];
+  "p22" -> "p23" [label=" valid request "];
+  "p23" -> "d4" [label=" status = registered "];
+  "p23" -> "student" [label=" registration confirmation "];
+  "student" -> "p24" [label=" cancellation request "];
+  "d3" -> "p24" [label=" event start time "];
+  "d4" -> "p24" [label=" current status "];
+  "p24" -> "student" [label=" refusal (S5) "];
+  "p24" -> "p25" [label=" valid request "];
+  "p25" -> "d4" [label=" status = cancelled "];
+  "p25" -> "student" [label=" cancellation confirmation "];
+}

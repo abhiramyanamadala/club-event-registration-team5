@@ -1,0 +1,23 @@
+digraph G {
+  graph [rankdir=LR, fontname="Helvetica", nodesep=0.35, ranksep=0.6, pad=0.3];
+  node [fontname="Helvetica", fontsize=11, margin="0.15,0.08"];
+  edge [fontname="Helvetica", fontsize=9, color="#333333", arrowsize=0.7];
+  labelloc=t; fontsize=16; label="DFD Level 2 - Process 2.2 Validate registration";
+  "student" [label="Student", shape=box, style=filled, fillcolor="#fdf2e0", color="#8c5a1f", width=1.6, height=0.8];
+  "p221" [label="2.2.1\nCheck event\nexists", shape=circle, style=filled, fillcolor="#eef3fb", color="#335a8c", fixedsize=true, width=1.75];
+  "p222" [label="2.2.2\nCheck event\nnot ended", shape=circle, style=filled, fillcolor="#eef3fb", color="#335a8c", fixedsize=true, width=1.75];
+  "p223" [label="2.2.3\nCheck not already\nregistered", shape=circle, style=filled, fillcolor="#eef3fb", color="#335a8c", fixedsize=true, width=1.75];
+  "p23" [label="2.3\nRecord\nregistration", shape=circle, style=filled, fillcolor="#eef3fb", color="#335a8c", fixedsize=true, width=1.75];
+  "d3" [label=<<table border="0" cellspacing="0" cellpadding="0"><tr><td border="1" sides="TB" cellpadding="7">D3  Events</td></tr></table>>, shape=plaintext];
+  "d4" [label=<<table border="0" cellspacing="0" cellpadding="0"><tr><td border="1" sides="TB" cellpadding="7">D4  Registrations</td></tr></table>>, shape=plaintext];
+  "student" -> "p221" [label=" registration request "];
+  "d3" -> "p221" [label=" event "];
+  "p221" -> "student" [label=" event not found "];
+  "p221" -> "p222" [label=" request + event "];
+  "d3" -> "p222" [label=" event end time "];
+  "p222" -> "student" [label=" refusal: event ended (S6) "];
+  "p222" -> "p223" [label=" request "];
+  "d4" -> "p223" [label=" existing registration "];
+  "p223" -> "student" [label=" refusal: already\nregistered (S3, NFR2) "];
+  "p223" -> "p23" [label=" valid request "];
+}

@@ -1,0 +1,18 @@
+digraph G {
+  graph [rankdir=LR, fontname="Helvetica", nodesep=0.35, ranksep=0.6, pad=0.3];
+  node [fontname="Helvetica", fontsize=11, margin="0.15,0.08"];
+  edge [fontname="Helvetica", fontsize=9, color="#333333", arrowsize=0.7];
+  labelloc=t; fontsize=16; label="DFD Level 1 - Process 3.0 Send reminders";
+  "p31" [label="3.1\nFind events\nstarting within\none day", shape=circle, style=filled, fillcolor="#eef3fb", color="#335a8c", fixedsize=true, width=1.75];
+  "p32" [label="3.2\nSelect registered\nstudents", shape=circle, style=filled, fillcolor="#eef3fb", color="#335a8c", fixedsize=true, width=1.75];
+  "p33" [label="3.3\nIssue reminder", shape=circle, style=filled, fillcolor="#eef3fb", color="#335a8c", fixedsize=true, width=1.75];
+  "student" [label="Student", shape=box, style=filled, fillcolor="#fdf2e0", color="#8c5a1f", width=1.6, height=0.8];
+  "d3" [label=<<table border="0" cellspacing="0" cellpadding="0"><tr><td border="1" sides="TB" cellpadding="7">D3  Events</td></tr></table>>, shape=plaintext];
+  "d4" [label=<<table border="0" cellspacing="0" cellpadding="0"><tr><td border="1" sides="TB" cellpadding="7">D4  Registrations</td></tr></table>>, shape=plaintext];
+  "d3" -> "p31" [label=" event start times "];
+  "p31" -> "p32" [label=" events due "];
+  "d4" -> "p32" [label=" registered,\nnot yet reminded "];
+  "p32" -> "p33" [label=" students to remind "];
+  "p33" -> "student" [label=" reminder "];
+  "p33" -> "d4" [label=" reminder sent time "];
+}

@@ -1,0 +1,23 @@
+digraph G {
+  graph [rankdir=LR, fontname="Helvetica", nodesep=0.35, ranksep=0.6, pad=0.3];
+  node [fontname="Helvetica", fontsize=11, margin="0.15,0.08"];
+  edge [fontname="Helvetica", fontsize=9, color="#333333", arrowsize=0.7];
+  labelloc=t; fontsize=16; label="DFD Level 1 - Process 4.0 Record attendance";
+  "coord" [label="Club\nCoordinator", shape=box, style=filled, fillcolor="#fdf2e0", color="#8c5a1f", width=1.6, height=0.8];
+  "p41" [label="4.1\nVerify event\ncoordinator", shape=circle, style=filled, fillcolor="#eef3fb", color="#335a8c", fixedsize=true, width=1.75];
+  "p42" [label="4.2\nMark attended", shape=circle, style=filled, fillcolor="#eef3fb", color="#335a8c", fixedsize=true, width=1.75];
+  "p43" [label="4.3\nRecord no-shows\nat event end", shape=circle, style=filled, fillcolor="#eef3fb", color="#335a8c", fixedsize=true, width=1.75];
+  "d1" [label=<<table border="0" cellspacing="0" cellpadding="0"><tr><td border="1" sides="TB" cellpadding="7">D1  Students</td></tr></table>>, shape=plaintext];
+  "d3" [label=<<table border="0" cellspacing="0" cellpadding="0"><tr><td border="1" sides="TB" cellpadding="7">D3  Events</td></tr></table>>, shape=plaintext];
+  "d4" [label=<<table border="0" cellspacing="0" cellpadding="0"><tr><td border="1" sides="TB" cellpadding="7">D4  Registrations</td></tr></table>>, shape=plaintext];
+  "coord" -> "p41" [label=" attendance mark "];
+  "d1" -> "p41" [label=" coordinator's club "];
+  "d3" -> "p41" [label=" event's club "];
+  "p41" -> "coord" [label=" access refusal (NFR4) "];
+  "p41" -> "p42" [label=" verified mark "];
+  "d4" -> "p42" [label=" registered student "];
+  "p42" -> "d4" [label=" status = attended "];
+  "p42" -> "coord" [label=" attendance confirmation "];
+  "d3" -> "p43" [label=" event end time "];
+  "p43" -> "d4" [label=" status = no-show "];
+}

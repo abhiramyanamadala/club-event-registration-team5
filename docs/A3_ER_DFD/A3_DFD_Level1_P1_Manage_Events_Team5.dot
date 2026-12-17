@@ -1,0 +1,19 @@
+digraph G {
+  graph [rankdir=LR, fontname="Helvetica", nodesep=0.35, ranksep=0.6, pad=0.3];
+  node [fontname="Helvetica", fontsize=11, margin="0.15,0.08"];
+  edge [fontname="Helvetica", fontsize=9, color="#333333", arrowsize=0.7];
+  labelloc=t; fontsize=16; label="DFD Level 1 - Process 1.0 Manage events";
+  "coord" [label="Club\nCoordinator", shape=box, style=filled, fillcolor="#fdf2e0", color="#8c5a1f", width=1.6, height=0.8];
+  "p11" [label="1.1\nVerify\ncoordinator", shape=circle, style=filled, fillcolor="#eef3fb", color="#335a8c", fixedsize=true, width=1.75];
+  "p12" [label="1.2\nValidate event\ndetails", shape=circle, style=filled, fillcolor="#eef3fb", color="#335a8c", fixedsize=true, width=1.75];
+  "p13" [label="1.3\nStore event", shape=circle, style=filled, fillcolor="#eef3fb", color="#335a8c", fixedsize=true, width=1.75];
+  "d1" [label=<<table border="0" cellspacing="0" cellpadding="0"><tr><td border="1" sides="TB" cellpadding="7">D1  Students</td></tr></table>>, shape=plaintext];
+  "d3" [label=<<table border="0" cellspacing="0" cellpadding="0"><tr><td border="1" sides="TB" cellpadding="7">D3  Events</td></tr></table>>, shape=plaintext];
+  "coord" -> "p11" [label=" event details "];
+  "d1" -> "p11" [label=" coordinator's club "];
+  "p11" -> "p12" [label=" event details\n+ club "];
+  "p12" -> "coord" [label=" validation error "];
+  "p12" -> "p13" [label=" valid event "];
+  "p13" -> "d3" [label=" new event "];
+  "p13" -> "coord" [label=" event confirmation "];
+}

@@ -1,0 +1,25 @@
+digraph G {
+  graph [rankdir=LR, fontname="Helvetica", nodesep=0.35, ranksep=0.6, pad=0.3];
+  node [fontname="Helvetica", fontsize=11, margin="0.15,0.08"];
+  edge [fontname="Helvetica", fontsize=9, color="#333333", arrowsize=0.7];
+  labelloc=t; fontsize=16; label="DFD Level 1 - Process 5.0 Provide lists and reports";
+  "coord" [label="Club\nCoordinator", shape=box, style=filled, fillcolor="#fdf2e0", color="#8c5a1f", width=1.6, height=0.8];
+  "p51" [label="5.1\nVerify event\ncoordinator", shape=circle, style=filled, fillcolor="#eef3fb", color="#335a8c", fixedsize=true, width=1.75];
+  "p52" [label="5.2\nPrepare\nparticipant list", shape=circle, style=filled, fillcolor="#eef3fb", color="#335a8c", fixedsize=true, width=1.75];
+  "p53" [label="5.3\nPrepare\nevent report", shape=circle, style=filled, fillcolor="#eef3fb", color="#335a8c", fixedsize=true, width=1.75];
+  "d1" [label=<<table border="0" cellspacing="0" cellpadding="0"><tr><td border="1" sides="TB" cellpadding="7">D1  Students</td></tr></table>>, shape=plaintext];
+  "d3" [label=<<table border="0" cellspacing="0" cellpadding="0"><tr><td border="1" sides="TB" cellpadding="7">D3  Events</td></tr></table>>, shape=plaintext];
+  "d4" [label=<<table border="0" cellspacing="0" cellpadding="0"><tr><td border="1" sides="TB" cellpadding="7">D4  Registrations</td></tr></table>>, shape=plaintext];
+  "coord" -> "p51" [label=" list / report request "];
+  "d1" -> "p51" [label=" coordinator's club "];
+  "d3" -> "p51" [label=" event's club "];
+  "p51" -> "coord" [label=" access refusal (NFR4) "];
+  "p51" -> "p52" [label=" verified list request "];
+  "p51" -> "p53" [label=" verified report request "];
+  "d4" -> "p52" [label=" registrations "];
+  "d1" -> "p52" [label=" student details "];
+  "p52" -> "coord" [label=" participant list / download (FR4) "];
+  "d4" -> "p53" [label=" registration statuses "];
+  "d3" -> "p53" [label=" event details "];
+  "p53" -> "coord" [label=" event report (FR7) "];
+}

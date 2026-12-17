@@ -1,0 +1,19 @@
+digraph G {
+  graph [rankdir=LR, fontname="Helvetica", nodesep=0.35, ranksep=0.6, pad=0.3];
+  node [fontname="Helvetica", fontsize=11, margin="0.15,0.08"];
+  edge [fontname="Helvetica", fontsize=9, color="#333333", arrowsize=0.7];
+  labelloc=t; fontsize=16; label="DFD Level 2 - Process 2.4 Validate cancellation";
+  "student" [label="Student", shape=box, style=filled, fillcolor="#fdf2e0", color="#8c5a1f", width=1.6, height=0.8];
+  "p241" [label="2.4.1\nFind active\nregistration", shape=circle, style=filled, fillcolor="#eef3fb", color="#335a8c", fixedsize=true, width=1.75];
+  "p242" [label="2.4.2\nCheck event\nnot started", shape=circle, style=filled, fillcolor="#eef3fb", color="#335a8c", fixedsize=true, width=1.75];
+  "p25" [label="2.5\nRecord\ncancellation", shape=circle, style=filled, fillcolor="#eef3fb", color="#335a8c", fixedsize=true, width=1.75];
+  "d3" [label=<<table border="0" cellspacing="0" cellpadding="0"><tr><td border="1" sides="TB" cellpadding="7">D3  Events</td></tr></table>>, shape=plaintext];
+  "d4" [label=<<table border="0" cellspacing="0" cellpadding="0"><tr><td border="1" sides="TB" cellpadding="7">D4  Registrations</td></tr></table>>, shape=plaintext];
+  "student" -> "p241" [label=" cancellation request "];
+  "d4" -> "p241" [label=" registration status "];
+  "p241" -> "student" [label=" no active registration "];
+  "p241" -> "p242" [label=" active registration "];
+  "d3" -> "p242" [label=" event start time "];
+  "p242" -> "student" [label=" refusal: event\nstarted (S5) "];
+  "p242" -> "p25" [label=" valid request "];
+}
