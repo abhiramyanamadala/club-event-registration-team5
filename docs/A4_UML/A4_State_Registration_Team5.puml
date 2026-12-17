@@ -1,0 +1,26 @@
+@startuml A4_State_Registration_Team5
+title Registration - State Transition Diagram (week8-baseline)
+skinparam defaultFontName Helvetica
+skinparam state {
+  BackgroundColor #EEF3FB
+  BorderColor #335A8C
+}
+hide empty description
+
+[*] --> Registered : register [event exists and not ended\nand no earlier registration] / S2
+Registered --> Attended : markAttended [coordinator of the event's club\nand event not ended] / S8
+Registered --> Cancelled : cancel [before event start] / S4
+Registered --> NoShow : eventEnds [not marked attended] / S8
+Registered : reminder sent one day before start (S7)
+state "No-show" as NoShow
+Attended --> [*]
+Cancelled --> [*]
+NoShow --> [*]
+
+note right of Registered
+  Refusals (no state change):
+  S3 register again -> refused (NFR2)
+  S5 cancel [after event start] -> refused
+  S6 register [event ended] -> refused
+end note
+@enduml

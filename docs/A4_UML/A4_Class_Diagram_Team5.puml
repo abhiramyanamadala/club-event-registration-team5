@@ -1,0 +1,96 @@
+@startuml A4_Class_Diagram_Team5
+title Class Diagram - Club Event Registration (week8-baseline)
+skinparam defaultFontName Helvetica
+skinparam class {
+  BackgroundColor #EEF3FB
+  BorderColor #335A8C
+}
+hide circle
+
+class Club {
+  - clubId : int
+  - name : String
+}
+
+class Student {
+  - studentId : int
+  - registerNo : String
+  - name : String
+  - passwordHash : String
+  + isCoordinatorOf(club : Club) : boolean
+}
+
+class Event {
+  - eventId : int
+  - title : String
+  - eventDate : Date
+  - startTime : Time
+  - endTime : Time
+  - venue : String
+  - description : String
+  - createdAt : DateTime
+  + hasStarted(now : DateTime) : boolean
+  + hasEnded(now : DateTime) : boolean
+}
+
+enum RegistrationStatus {
+  REGISTERED
+  ATTENDED
+  CANCELLED
+  NO_SHOW
+}
+
+class Registration {
+  - registrationId : int
+  - status : RegistrationStatus
+  - registeredAt : DateTime
+  - statusChangedAt : DateTime
+  - reminderSentAt : DateTime
+  + cancel(now : DateTime) : void
+  + markAttended(now : DateTime) : void
+  + markNoShow(now : DateTime) : void
+}
+
+class RegistrationService <<control>> {
+  + register(student : Student, event : Event) : Registration
+  + cancel(student : Student, event : Event) : void
+}
+
+class EventService <<control>> {
+  + createEvent(coordinator : Student, details) : Event
+  + upcomingEvents() : List<Event>
+}
+
+class AttendanceService <<control>> {
+  + markAttended(coordinator : Student, registration : Registration) : void
+  + closeEndedEvents() : int
+}
+
+class ReminderService <<control>> {
+  + sendReminders() : List<Registration>
+}
+
+class ReportService <<control>> {
+  + participants(coordinator : Student, event : Event) : List<Registration>
+  + participantsCsv(coordinator : Student, event : Event) : String
+  + eventReport(coordinator : Student, event : Event) : Map
+}
+
+class AccessPolicy <<control>> {
+  + requireOwner(user : Student, event : Event) : void
+}
+
+Club "1" -- "0..*" Event : posts >
+Club "0..1" -- "0..*" Student : is coordinated by >
+Student "1" -- "0..*" Registration : makes >
+Event "1" -- "0..*" Registration : receives >
+Registration --> RegistrationStatus
+
+EventService ..> Event
+RegistrationService ..> Registration
+AttendanceService ..> Registration
+ReminderService ..> Registration
+ReportService ..> Registration
+ReportService ..> AccessPolicy
+AttendanceService ..> AccessPolicy
+@enduml

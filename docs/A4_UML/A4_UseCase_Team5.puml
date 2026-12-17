@@ -1,0 +1,41 @@
+@startuml A4_UseCase_Team5
+title Use Case Diagram - Club Event Registration (week8-baseline)
+skinparam defaultFontName Helvetica
+left to right direction
+skinparam usecase {
+  BackgroundColor #EEF3FB
+  BorderColor #335A8C
+}
+skinparam packageStyle rectangle
+actor Student
+actor "Club Coordinator" as Coord
+actor "System Clock" as Clock <<timer>>
+
+rectangle "Club Event Registration System" {
+  usecase "UC2 Browse upcoming events\n(FR2)" as UC2
+  usecase "UC3 Register for event\n(FR2, S2, S3, S6)" as UC3
+  usecase "UC4 Cancel registration\n(FR3, S4, S5)" as UC4
+  usecase "UC5 Send reminder\n(FR6, S7)" as UC5
+  usecase "UC1 Create event\n(FR1, S1)" as UC1
+  usecase "UC6 Mark attendance\n(FR5, S8)" as UC6
+  usecase "UC7 View and download\nparticipant list (FR4, S9)" as UC7
+  usecase "UC8 View event report\n(FR7, S10)" as UC8
+  usecase "Verify event coordinator\n(NFR4)" as UCV
+}
+
+Student --> UC2
+Student --> UC3
+Student --> UC4
+Student <-- UC5
+UC1 <-- Coord
+UC6 <-- Coord
+UC7 <-- Coord
+UC8 <-- Coord
+UC5 <-- Clock
+UC6 <-- Clock : event end (no-shows)
+
+UC3 .> UC2 : <<extend>>
+UC6 .> UCV : <<include>>
+UC7 .> UCV : <<include>>
+UC8 .> UCV : <<include>>
+@enduml
