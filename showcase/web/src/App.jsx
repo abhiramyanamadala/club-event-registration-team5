@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import { Link, NavLink, Route, Routes, useLocation, useNavigate } from "react-router-dom";
 import { money } from "./api.js";
 import { RequireRole, useAuth } from "./auth.jsx";
-import { ClaudeMark } from "./ui.jsx";
 import Landing from "./pages/Landing.jsx";
 import Explore from "./pages/Explore.jsx";
 import EventPage from "./pages/EventPage.jsx";
@@ -103,13 +102,6 @@ function Footer() {
             VIT or Riviera. Event names are used as sample data; every person, payment and result here is made up.
           </p>
         </div>
-        <a className="claude-credit" href="https://claude.ai" target="_blank" rel="noreferrer">
-          <span className="claude-credit-icon"><ClaudeMark size={18} /></span>
-          <span>
-            <small>Designed &amp; built with</small>
-            <b>Claude Pro</b>
-          </span>
-        </a>
       </div>
     </footer>
   );

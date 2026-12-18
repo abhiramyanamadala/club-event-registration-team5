@@ -1,6 +1,6 @@
 """VIT EventHub: polished showcase build of the Team 5 club event registration project.
 
-Unofficial student project. All data is mock data. Built with Claude.
+Unofficial student project. All data is mock data.
 """
 import os
 from pathlib import Path

@@ -6,8 +6,6 @@ and a **Club portal**, running on mock data.
 > **Unofficial student project.** Not affiliated with or endorsed by VIT or Riviera. Event names, categories and some
 > prices for Riviera'27 (11–14 Feb 2027) were taken from the public events list at riviera.vit.ac.in and are used only
 > as sample data. No VIT logos or images are used. Every student, payment and result is made up.
->
-> **Built with Claude Pro.** The backend, mock data, React frontend and tests were designed and written with Claude.
 
 This branch (`showcase-website`) starts from `post-week8-waitlist` and leaves the coursework app in `clubevents/`
 untouched. The new site lives entirely in `showcase/`.

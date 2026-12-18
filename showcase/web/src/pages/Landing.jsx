@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { api } from "../api.js";
 import { useAuth } from "../auth.jsx";
-import { CAT_ICON, ClaudeMark, ClubMark, EventCard, useApi } from "../ui.jsx";
+import { CAT_ICON, ClubMark, EventCard, useApi } from "../ui.jsx";
 
 function useCountdown(target) {
   const [now, setNow] = useState(Date.now());
@@ -180,19 +180,6 @@ export default function Landing() {
               </span>
             </Link>
           ))}
-        </div>
-      </section>
-
-      <section className="container section">
-        <div className="claude-band">
-          <div className="claude-band-icon"><ClaudeMark size={34} /></div>
-          <div>
-            <h3>Built with Claude Pro</h3>
-            <p className="muted">
-              The backend, mock data, React frontend and tests for this site were designed and written with Claude, on a
-              Claude Pro plan, as a showcase of the Team 5 Software Engineering project.
-            </p>
-          </div>
         </div>
       </section>
     </div>

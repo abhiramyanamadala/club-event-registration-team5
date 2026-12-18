@@ -201,15 +201,3 @@ export function Empty({ icon = "✨", title, children }) {
   );
 }
 
-export function ClaudeMark({ size = 16 }) {
-  // Simple starburst glyph used for the "Built with Claude" credit.
-  const rays = Array.from({ length: 12 }, (_, i) => {
-    const a = (i * Math.PI) / 6;
-    return <line key={i} x1={12 + Math.cos(a) * 3} y1={12 + Math.sin(a) * 3} x2={12 + Math.cos(a) * (i % 2 ? 8 : 11)} y2={12 + Math.sin(a) * (i % 2 ? 8 : 11)} />;
-  });
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden>
-      {rays}
-    </svg>
-  );
-}
